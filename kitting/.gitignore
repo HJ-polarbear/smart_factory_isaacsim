@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.h5
+*.keras
+data/
+logs/
+*.webm
