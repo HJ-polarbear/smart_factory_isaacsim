@@ -1,0 +1,4 @@
+bar 20/20 {'bar': 20, 'cube': 0, 'sphere': 0}
+cube 20/20 {'bar': 0, 'cube': 20, 'sphere': 0}
+sphere 20/20 {'bar': 0, 'cube': 0, 'sphere': 20}
+total 60/60 1.0

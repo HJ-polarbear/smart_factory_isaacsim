@@ -35,6 +35,7 @@ def make_scene(stage):
 
     cam = UsdGeom.Camera.Define(stage, "/World/Camera")
     UsdGeom.XformCommonAPI(cam).SetTranslate(Gf.Vec3d(0, 0, 0.8))
+    cam.CreateClippingRangeAttr(Gf.Vec2f(0.01, 100.0))
 
     cube = UsdGeom.Cube.Define(stage, "/World/Obj_cube")
     cube.CreateSizeAttr(0.05)
@@ -69,6 +70,8 @@ def main():
     omni.usd.get_context().new_stage()
     rep.orchestrator.set_capture_on_play(False)
     stage = omni.usd.get_context().get_stage()
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
     objs = make_scene(stage)
 
     rp = rep.create.render_product("/World/Camera", (224, 224))
@@ -89,7 +92,7 @@ def main():
         writer.attach(rp)
         for i in range(args.per_class):
             randomize(stage, objs, cls, rng)
-            rep.orchestrator.step(rt_subframes=4)
+            rep.orchestrator.step(rt_subframes=64)
         rep.orchestrator.wait_until_complete()
         writer.detach()
 
